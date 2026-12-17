@@ -1,0 +1,41 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"><title>VoltLab | معمل الإلكترونيات</title><link rel="stylesheet" href="style.css"><script src="webm.js"></script><script src="elements.js"></script></head>
+<body>
+<header><div id="brand"><svg width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2563eb"/><path d="M5 20h8l4-11 6 22 4-11h8" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong dir="ltr">Volt<span>Lab</span></strong></div><i></i>
+<button id="project"><b id="name"></b><em data-i="pen"></em></button><span id="saved" title="محفوظ على هذا الجهاز" data-i="cloud"></span>
+<div class="gap"></div>
+<button id="school" title="أكاديمية VoltLab" aria-label="أكاديمية VoltLab"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM5 10v7q7 5 14 0v-7M22 8v7"/></svg><span>الأكاديمية</span></button><button id="assistant" title="روبوت البيت الذكي"></button><button id="help" title="دليل المعمل" data-i="help"></button>
+<button id="files" title="المشاريع"><em data-i="folder"></em><span>المشاريع</span></button><i></i>
+<button id="code" title="الكود" class="outline"><em data-i="code"></em><span>الكود</span></button>
+<button id="run" class="primary"></button>
+</header>
+<main>
+<aside><div class="library"><div class="libtitle"><em data-i="box"></em><h2>مكتبة المكوّنات</h2><div class="gap"></div><button id="collapse" title="إخفاء المكتبة" data-i="panel"></button></div>
+<label class="search"><em data-i="search"></em><input type="search" id="query" placeholder="ابحث عن مكوّن..." autocomplete="off"><kbd>/</kbd></label></div>
+<div class="catalog"><nav></nav><section><div id="ctitle"></div><div id="family"></div><div id="items"></div></section></div></aside>
+<div id="workspace">
+<div id="canvas"><div id="world"><div id="pieces"></div><svg id="wires" width="1" height="1"></svg></div>
+<div id="empty">
+<svg viewBox="0 0 290 174" width="252" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs><linearGradient id="face" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dbe9ff"/></linearGradient><linearGradient id="side"><stop stop-color="#abcaff"/><stop offset=".5" stop-color="#d5e5ff"/><stop offset=".51" stop-color="#88b1ff"/><stop offset="1" stop-color="#c4dcff"/></linearGradient></defs>
+<g stroke="#aecaff" stroke-width="2" id="traces"></g>
+<path d="M63 107 145 63 227 107 145 153Z" fill="#dbe8fc" opacity=".7"/>
+<g stroke="#80adfc" stroke-width="2" id="leads"></g>
+<path d="M79 70L144 40 211 70V91L145 129 79 91Z" fill="url(#side)" stroke="#578df4" stroke-width="2"/>
+<path d="M79 70L145 33 211 70 145 108Z" fill="url(#face)" stroke="#578df4" stroke-width="2"/>
+<path d="M96 70L145 43 194 70 145 98Z" stroke="#aecbff" stroke-width="1.6"/>
+<path d="M158 51L122 72 143 74 133 90 169 67 148 66Z" fill="#548df4" stroke="#3f7ceb"/>
+<circle cx="145" cy="101" r="2.2" fill="#689af8"/>
+</svg>
+<h1>ابدأ ببناء دائرتك</h1><p>اسحب مكوّنًا من المكتبة وأفلته هنا، أو اضغط عليه لإضافته</p><div class="starter"><button id="learnBot">بناء نَبْض من الصفر</button><button id="learnMore">ورش عملية ↗</button></div>
+</div></div>
+<div class="float tools"><button id="show" data-i="panel" title="عرض المكتبة"></button><button id="pointer" title="تحديد" class="active" data-i="pointer"></button><button id="hand" title="تحريك مساحة العمل" data-i="hand"></button><button id="wire" title="رسم سلك" data-i="wire"></button><button id="palette" title="لون السلك"><span></span><em data-i="down"></em></button><i></i><button id="undo" title="تراجع" data-i="undo"></button><button id="redo" title="إعادة" data-i="redo"></button><i></i><button id="del" data-i="trash" title="حذف المحدد"></button></div>
+<div class="float zoom" dir="ltr"><button data-i="minus" id="minus" title="تصغير"></button><button id="scale">100%</button><button data-i="plus" id="plus" title="تكبير"></button><i></i><button id="fit" title="إظهار الكل" data-i="fit"></button></div>
+<button id="mobile" class="primary"><em data-i="plus"></em>المكوّنات</button>
+<button id="wiringGuide" hidden>دليل الدائرة</button><div id="notice"></div><div id="tooltip" dir="ltr"></div><div id="inspect" class="float"></div>
+<footer><button data-tab="meter"><em data-i="activity"></em>القياسات</button><button data-tab="serial"><em data-i="terminal"></em>Serial Monitor</button><button data-tab="car"><em data-i="car"></em>العربية</button><button data-tab="issues" id="issues"><em data-i="alert"></em><span>التنبيهات</span><small>0</small></button><div class="gap"></div><span id="status">جاهز للمحاكاة</span><button id="up" data-i="up" title="عرض النتائج"></button></footer>
+<div id="output"></div>
+</div>
+</main>
+<dialog><div class="dhead"><h2></h2><button id="close" data-i="x" title="إغلاق"></button></div><div id="body"></div></dialog>
+<input type="file" id="import" hidden accept=".json,.voltlab">
+<script type="module" src="app.js"></script></body></html>
